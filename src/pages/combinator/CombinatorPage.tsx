@@ -30,6 +30,12 @@ export function CombinatorPage() {
       <BlockPalette />
       <Canvas />
       <div className="w-72 shrink-0 overflow-y-auto border-l border-gray-200 bg-white p-3">
+        <button
+          onClick={() => window.open('/preview', '_blank')}
+          className="mb-3 w-full rounded-lg bg-blue-600 py-2 text-sm font-medium text-white hover:bg-blue-500"
+        >
+          미리보기
+        </button>
         {selectedMeta && selectedBlock ? (
           <>
             <h2 className="mb-1 text-sm font-bold text-gray-900">{selectedMeta.name}</h2>

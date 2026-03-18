@@ -12,3 +12,5 @@ import './lxp-schedule-list';
 import './lxp-course-card-horizontal';
 import './lxp-package-section';
 import './lxp-toast-popup';
+import './lxp-gnb';
+import './lxp-footer';
