@@ -12,7 +12,7 @@ export function Canvas() {
       <h2 className="mb-3 text-xs font-bold uppercase text-gray-500">캔버스</h2>
       {rows.map((row) => (
         <div key={row.id} className="mb-3 overflow-hidden rounded-lg border border-gray-700">
-          <RowControls rowId={row.id} columnCount={row.columns.length} />
+          <RowControls rowId={row.id} columnCount={row.columns.length} columnRatios={row.columnRatios} />
           <div
             className="grid gap-px bg-gray-700"
             style={{ gridTemplateColumns: row.columnRatios.map((r) => `${r}fr`).join(' ') }}
