@@ -18,17 +18,18 @@ export function Canvas() {
             style={{ gridTemplateColumns: row.columnRatios.map((r) => `${r}fr`).join(' ') }}
           >
             {row.columns.map((col) => (
-              <div key={col.id} className="relative bg-gray-900 p-2">
+              <div key={col.id} className="flex flex-col bg-gray-900 p-2">
+                <div className="flex-1">
+                  <ColumnSlot column={col} />
+                </div>
                 {row.columns.length > 1 && (
                   <button
                     onClick={() => removeColumn(row.id, col.id)}
-                    className="absolute right-1 top-1 z-10 rounded bg-gray-800 px-1 py-0.5 text-[10px] text-gray-500 hover:text-red-400"
-                    title="열 삭제"
+                    className="mt-1 w-full rounded bg-gray-800 py-0.5 text-[10px] text-gray-500 transition-colors hover:text-red-400"
                   >
-                    ✕열
+                    열 제거
                   </button>
                 )}
-                <ColumnSlot column={col} />
               </div>
             ))}
           </div>
