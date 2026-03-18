@@ -14,8 +14,10 @@ export function CombinatorPage() {
   let selectedBlock: { componentId: string; props: Record<string, unknown>; id: string } | null = null;
   for (const row of rows) {
     for (const col of row.columns) {
-      if (col.block?.id === selectedBlockId) {
-        selectedBlock = col.block;
+      for (const block of col.blocks) {
+        if (block.id === selectedBlockId) {
+          selectedBlock = block;
+        }
       }
     }
   }

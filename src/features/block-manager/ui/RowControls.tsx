@@ -1,9 +1,8 @@
 import { useCombinatorStore } from '../store/combinator-store';
+import type { Row } from '../store/combinator-store';
 
 interface Props {
-  rowId: string;
-  columnCount: number;
-  columnRatios: number[];
+  row: Row;
 }
 
 const RATIO_PRESETS: Record<number, { label: string; ratios: number[] }[]> = {
@@ -30,24 +29,24 @@ function ratiosEqual(a: number[], b: number[]) {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
-export function RowControls({ rowId, columnCount, columnRatios }: Props) {
-  const { moveRow, removeRow, addColumn, setColumnRatios } = useCombinatorStore();
-  const presets = RATIO_PRESETS[columnCount];
+export function RowControls({ row }: Props) {
+  const { moveRow, removeRow, addColumn, setColumnRatios, setRowBgColor, toggleColumnSticky } = useCombinatorStore();
+  const presets = RATIO_PRESETS[row.columns.length];
 
   return (
-    <div className="flex items-center gap-1 bg-gray-100 px-3 py-1 text-xs text-gray-600">
-      <span className="text-gray-500">{columnCount}열</span>
-      <button onClick={() => addColumn(rowId)} className="ml-2 hover:text-gray-900">+ 열</button>
+    <div className="flex flex-wrap items-center gap-1 bg-gray-100 px-3 py-1 text-xs text-gray-600">
+      <span className="text-gray-500">{row.columns.length}열</span>
+      <button onClick={() => addColumn(row.id)} className="ml-1 hover:text-gray-900">+ 열</button>
+
       {presets && (
         <>
-          <span className="mx-1 text-gray-400">|</span>
-          <span className="text-gray-500">비율</span>
+          <span className="mx-1 text-gray-300">|</span>
           {presets.map((p) => (
             <button
               key={p.label}
-              onClick={() => setColumnRatios(rowId, p.ratios)}
+              onClick={() => setColumnRatios(row.id, p.ratios)}
               className={`rounded px-1.5 py-0.5 ${
-                ratiosEqual(columnRatios, p.ratios)
+                ratiosEqual(row.columnRatios, p.ratios)
                   ? 'bg-blue-600 text-white'
                   : 'text-gray-500 hover:text-gray-900'
               }`}
@@ -57,10 +56,34 @@ export function RowControls({ rowId, columnCount, columnRatios }: Props) {
           ))}
         </>
       )}
-      <span className="mx-1 text-gray-400">|</span>
-      <button onClick={() => moveRow(rowId, 'up')} className="hover:text-gray-900">↑</button>
-      <button onClick={() => moveRow(rowId, 'down')} className="hover:text-gray-900">↓</button>
-      <button onClick={() => removeRow(rowId)} className="ml-auto text-red-400 hover:text-red-300">✕</button>
+
+      <span className="mx-1 text-gray-300">|</span>
+      <button
+        onClick={() => setRowBgColor(row.id, row.bgColor === 'white' ? 'gray' : 'white')}
+        className={`rounded px-1.5 py-0.5 ${row.bgColor === 'gray' ? 'bg-gray-300 text-gray-700' : 'text-gray-500 hover:text-gray-900'}`}
+      >
+        배경 {row.bgColor === 'gray' ? '회색' : '흰색'}
+      </button>
+
+      {row.columns.length >= 2 && (
+        <>
+          <span className="mx-1 text-gray-300">|</span>
+          {row.columns.map((col, i) => (
+            <button
+              key={col.id}
+              onClick={() => toggleColumnSticky(row.id, col.id)}
+              className={`rounded px-1.5 py-0.5 ${col.sticky ? 'bg-amber-100 text-amber-700' : 'text-gray-500 hover:text-gray-900'}`}
+            >
+              {i + 1}열 {col.sticky ? '고정' : '스크롤'}
+            </button>
+          ))}
+        </>
+      )}
+
+      <span className="mx-1 text-gray-300">|</span>
+      <button onClick={() => moveRow(row.id, 'up')} className="hover:text-gray-900">↑</button>
+      <button onClick={() => moveRow(row.id, 'down')} className="hover:text-gray-900">↓</button>
+      <button onClick={() => removeRow(row.id)} className="ml-auto text-red-400 hover:text-red-300">✕</button>
     </div>
   );
 }

@@ -28,8 +28,9 @@ describe('generatePageCode', () => {
     const rows: Row[] = [
       {
         id: '1',
-        columns: [{ id: 'c1', block: { id: 'b1', componentId: 'hero-banner', props: { title: 'Hello' } } }],
+        columns: [{ id: 'c1', blocks: [{ id: 'b1', componentId: 'hero-banner', props: { title: 'Hello' } }], sticky: false }],
         columnRatios: [1],
+        bgColor: 'white',
       },
     ];
 
@@ -48,15 +49,41 @@ describe('generatePageCode', () => {
       {
         id: '1',
         columns: [
-          { id: 'c1', block: { id: 'b1', componentId: 'card', props: { title: 'A' } } },
-          { id: 'c2', block: { id: 'b2', componentId: 'card', props: { title: 'B' } } },
+          { id: 'c1', blocks: [{ id: 'b1', componentId: 'card', props: { title: 'A' } }], sticky: false },
+          { id: 'c2', blocks: [{ id: 'b2', componentId: 'card', props: { title: 'B' } }], sticky: false },
         ],
         columnRatios: [2, 1],
+        bgColor: 'white',
       },
     ];
 
     const code = generatePageCode(rows, reg);
     expect(code).toContain('grid-cols-[2fr_1fr]');
+  });
+
+  it('handles multiple blocks per column', () => {
+    const reg = new ComponentRegistry();
+    reg.register(makeMeta('card', 'Card'));
+
+    const rows: Row[] = [
+      {
+        id: '1',
+        columns: [{
+          id: 'c1',
+          blocks: [
+            { id: 'b1', componentId: 'card', props: { title: 'A' } },
+            { id: 'b2', componentId: 'card', props: { title: 'B' } },
+          ],
+          sticky: false,
+        }],
+        columnRatios: [1],
+        bgColor: 'white',
+      },
+    ];
+
+    const code = generatePageCode(rows, reg);
+    expect(code).toContain('title="A"');
+    expect(code).toContain('title="B"');
   });
 
   it('skips empty columns', () => {
@@ -67,10 +94,11 @@ describe('generatePageCode', () => {
       {
         id: '1',
         columns: [
-          { id: 'c1', block: { id: 'b1', componentId: 'card', props: { title: 'A' } } },
-          { id: 'c2', block: null },
+          { id: 'c1', blocks: [{ id: 'b1', componentId: 'card', props: { title: 'A' } }], sticky: false },
+          { id: 'c2', blocks: [], sticky: false },
         ],
         columnRatios: [1, 1],
+        bgColor: 'white',
       },
     ];
 

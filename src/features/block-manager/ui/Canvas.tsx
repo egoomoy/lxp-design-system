@@ -11,14 +11,20 @@ export function Canvas() {
     <div className="flex-1 overflow-y-auto bg-gray-50 p-4">
       <h2 className="mb-3 text-xs font-bold uppercase text-gray-500">캔버스</h2>
       {rows.map((row) => (
-        <div key={row.id} className="mb-3 overflow-hidden rounded-lg border border-gray-200">
-          <RowControls rowId={row.id} columnCount={row.columns.length} columnRatios={row.columnRatios} />
+        <div
+          key={row.id}
+          className={`mb-3 overflow-hidden rounded-lg border border-gray-200 ${row.bgColor === 'gray' ? 'bg-gray-50' : 'bg-white'}`}
+        >
+          <RowControls row={row} />
           <div
             className="grid gap-px bg-gray-200"
             style={{ gridTemplateColumns: row.columnRatios.map((r) => `${r}fr`).join(' ') }}
           >
             {row.columns.map((col) => (
-              <div key={col.id} className="flex flex-col bg-white p-2">
+              <div
+                key={col.id}
+                className={`flex flex-col p-2 ${row.bgColor === 'gray' ? 'bg-gray-50' : 'bg-white'}`}
+              >
                 <div className="flex-1">
                   <ColumnSlot column={col} />
                 </div>

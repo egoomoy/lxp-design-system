@@ -3,19 +3,19 @@ import { useCombinatorStore } from '../store/combinator-store';
 
 export function BlockPalette() {
   const addRow = useCombinatorStore((s) => s.addRow);
-  const setBlock = useCombinatorStore((s) => s.setBlock);
+  const addBlock = useCombinatorStore((s) => s.addBlock);
   const targetColumnId = useCombinatorStore((s) => s.targetColumnId);
   const selectTargetColumn = useCombinatorStore((s) => s.selectTargetColumn);
 
   const handleAddBlock = (componentId: string) => {
     if (targetColumnId) {
-      setBlock(targetColumnId, componentId);
+      addBlock(targetColumnId, componentId);
       selectTargetColumn(null);
     } else {
       addRow(1);
       const rows = useCombinatorStore.getState().rows;
       const lastRow = rows[rows.length - 1];
-      setBlock(lastRow.columns[0].id, componentId);
+      addBlock(lastRow.columns[0].id, componentId);
     }
   };
 
