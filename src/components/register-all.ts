@@ -18,3 +18,4 @@ import './faq';
 import './stats-bar';
 import './cta-banner';
 import './newsletter';
+import './lxp-tab';
