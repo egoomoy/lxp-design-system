@@ -20,6 +20,7 @@ export interface Block {
 interface CombinatorState {
   rows: Row[];
   selectedBlockId: string | null;
+  targetColumnId: string | null;
   addRow: (columnCount?: number) => void;
   addColumn: (rowId: string) => void;
   removeColumn: (rowId: string, colId: string) => void;
@@ -30,6 +31,7 @@ interface CombinatorState {
   moveRow: (rowId: string, direction: 'up' | 'down') => void;
   setColumnRatios: (rowId: string, ratios: number[]) => void;
   selectBlock: (blockId: string | null) => void;
+  selectTargetColumn: (colId: string | null) => void;
 }
 
 let nextId = 0;
@@ -38,6 +40,7 @@ const uid = () => String(++nextId);
 export const useCombinatorStore = create<CombinatorState>((set) => ({
   rows: [],
   selectedBlockId: null,
+  targetColumnId: null,
 
   addRow: (columnCount = 1) =>
     set((state) => ({
@@ -138,4 +141,5 @@ export const useCombinatorStore = create<CombinatorState>((set) => ({
     })),
 
   selectBlock: (blockId) => set({ selectedBlockId: blockId }),
+  selectTargetColumn: (colId) => set({ targetColumnId: colId }),
 }));

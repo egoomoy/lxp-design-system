@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { registry } from '@/entities/component-registry';
 import { useCombinatorStore } from '../store/combinator-store';
 import type { Column } from '../store/combinator-store';
@@ -10,38 +9,23 @@ interface Props {
 export function ColumnSlot({ column }: Props) {
   const selectBlock = useCombinatorStore((s) => s.selectBlock);
   const clearBlock = useCombinatorStore((s) => s.clearBlock);
-  const setBlock = useCombinatorStore((s) => s.setBlock);
   const selectedBlockId = useCombinatorStore((s) => s.selectedBlockId);
-  const [showPicker, setShowPicker] = useState(false);
+  const targetColumnId = useCombinatorStore((s) => s.targetColumnId);
+  const selectTargetColumn = useCombinatorStore((s) => s.selectTargetColumn);
 
   if (!column.block) {
+    const isTarget = targetColumnId === column.id;
     return (
-      <div className="relative">
-        <button
-          onClick={() => setShowPicker(!showPicker)}
-          className="flex min-h-[80px] w-full items-center justify-center border border-dashed border-gray-700 text-sm text-gray-500 transition-colors hover:border-blue-500 hover:text-blue-400"
-        >
-          + 컴포넌트 추가
-        </button>
-        {showPicker && (
-          <div className="absolute left-0 top-full z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-gray-700 bg-gray-900 shadow-xl">
-            {registry.getCategories().map((cat) => (
-              <div key={cat}>
-                <div className="sticky top-0 bg-gray-800 px-3 py-1 text-xs font-semibold capitalize text-gray-400">{cat}</div>
-                {registry.getByCategory(cat).map((meta) => (
-                  <button
-                    key={meta.id}
-                    onClick={() => { setBlock(column.id, meta.id); setShowPicker(false); }}
-                    className="w-full px-3 py-1.5 text-left text-sm text-gray-300 hover:bg-gray-800 hover:text-white"
-                  >
-                    {meta.name}
-                  </button>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <button
+        onClick={() => selectTargetColumn(isTarget ? null : column.id)}
+        className={`flex min-h-[80px] w-full items-center justify-center border border-dashed text-sm transition-colors ${
+          isTarget
+            ? 'border-blue-500 bg-blue-950/20 text-blue-400'
+            : 'border-gray-700 text-gray-500 hover:border-blue-500 hover:text-blue-400'
+        }`}
+      >
+        {isTarget ? '← 왼쪽 목록에서 선택' : '+ 컴포넌트 추가'}
+      </button>
     );
   }
 
