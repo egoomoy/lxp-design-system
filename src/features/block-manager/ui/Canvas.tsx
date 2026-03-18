@@ -5,6 +5,7 @@ import { ColumnSlot } from './ColumnSlot';
 export function Canvas() {
   const rows = useCombinatorStore((s) => s.rows);
   const addRow = useCombinatorStore((s) => s.addRow);
+  const removeColumn = useCombinatorStore((s) => s.removeColumn);
 
   return (
     <div className="flex-1 overflow-y-auto bg-gray-950 p-4">
@@ -17,7 +18,16 @@ export function Canvas() {
             style={{ gridTemplateColumns: row.columnRatios.map((r) => `${r}fr`).join(' ') }}
           >
             {row.columns.map((col) => (
-              <div key={col.id} className="bg-gray-900 p-2">
+              <div key={col.id} className="relative bg-gray-900 p-2">
+                {row.columns.length > 1 && (
+                  <button
+                    onClick={() => removeColumn(row.id, col.id)}
+                    className="absolute right-1 top-1 z-10 rounded bg-gray-800 px-1 py-0.5 text-[10px] text-gray-500 hover:text-red-400"
+                    title="열 삭제"
+                  >
+                    ✕열
+                  </button>
+                )}
                 <ColumnSlot column={col} />
               </div>
             ))}
