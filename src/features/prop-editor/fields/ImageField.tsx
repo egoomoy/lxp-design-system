@@ -16,7 +16,7 @@ export function ImageField({ definition, value, onChange }: Props) {
       <input
         type="text"
         placeholder="이미지 URL"
-        className="w-full rounded border border-gray-700 bg-gray-900 px-3 py-1.5 text-sm text-white"
+        className="w-full rounded border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-900"
         value={String(value ?? '')}
         onChange={(e) => onChange(e.target.value)}
       />
@@ -24,7 +24,7 @@ export function ImageField({ definition, value, onChange }: Props) {
         <img
           src={value}
           alt="preview"
-          className="mt-2 h-20 w-full rounded border border-gray-700 object-cover"
+          className="mt-2 h-20 w-full rounded border border-gray-200 object-cover"
         />
       )}
     </div>

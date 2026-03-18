@@ -15,7 +15,7 @@ export function NumberField({ definition, value, onChange }: Props) {
       </label>
       <input
         type="number"
-        className="w-full rounded border border-gray-700 bg-gray-900 px-3 py-1.5 text-sm text-white"
+        className="w-full rounded border border-gray-200 bg-gray-50 px-3 py-1.5 text-sm text-gray-900"
         value={Number(value ?? 0)}
         onChange={(e) => onChange(Number(e.target.value))}
       />

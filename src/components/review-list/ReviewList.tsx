@@ -2,12 +2,12 @@ export function ReviewList({ reviews = [{ author: '김수강', rating: 5, text: 
   return (
     <div className="space-y-3">
       {reviews.map((r, i) => (
-        <div key={i} className="rounded-xl border border-gray-700 bg-gray-900 p-4">
+        <div key={i} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <span className="font-medium text-white">{r.author}</span>
+            <span className="font-medium text-gray-900">{r.author}</span>
             <span className="text-sm text-yellow-400">{'⭐'.repeat(r.rating)}</span>
           </div>
-          <p className="mt-2 text-sm text-gray-400">{r.text}</p>
+          <p className="mt-2 text-sm text-gray-500">{r.text}</p>
         </div>
       ))}
     </div>

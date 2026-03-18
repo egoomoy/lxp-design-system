@@ -7,7 +7,7 @@ import { CombinatorPage } from '@/pages/combinator/CombinatorPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="flex min-h-screen flex-col bg-gray-950 text-white">
+      <div className="flex min-h-screen flex-col bg-white text-gray-900">
         <GNB />
         <main className="flex-1">
           <Routes>

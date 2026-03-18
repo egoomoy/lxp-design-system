@@ -35,12 +35,12 @@ export function RowControls({ rowId, columnCount, columnRatios }: Props) {
   const presets = RATIO_PRESETS[columnCount];
 
   return (
-    <div className="flex items-center gap-1 bg-gray-800 px-3 py-1 text-xs text-gray-300">
+    <div className="flex items-center gap-1 bg-gray-100 px-3 py-1 text-xs text-gray-600">
       <span className="text-gray-500">{columnCount}열</span>
-      <button onClick={() => addColumn(rowId)} className="ml-2 hover:text-white">+ 열</button>
+      <button onClick={() => addColumn(rowId)} className="ml-2 hover:text-gray-900">+ 열</button>
       {presets && (
         <>
-          <span className="mx-1 text-gray-600">|</span>
+          <span className="mx-1 text-gray-400">|</span>
           <span className="text-gray-500">비율</span>
           {presets.map((p) => (
             <button
@@ -49,7 +49,7 @@ export function RowControls({ rowId, columnCount, columnRatios }: Props) {
               className={`rounded px-1.5 py-0.5 ${
                 ratiosEqual(columnRatios, p.ratios)
                   ? 'bg-blue-600 text-white'
-                  : 'text-gray-400 hover:text-white'
+                  : 'text-gray-500 hover:text-gray-900'
               }`}
             >
               {p.label}
@@ -57,9 +57,9 @@ export function RowControls({ rowId, columnCount, columnRatios }: Props) {
           ))}
         </>
       )}
-      <span className="mx-1 text-gray-600">|</span>
-      <button onClick={() => moveRow(rowId, 'up')} className="hover:text-white">↑</button>
-      <button onClick={() => moveRow(rowId, 'down')} className="hover:text-white">↓</button>
+      <span className="mx-1 text-gray-400">|</span>
+      <button onClick={() => moveRow(rowId, 'up')} className="hover:text-gray-900">↑</button>
+      <button onClick={() => moveRow(rowId, 'down')} className="hover:text-gray-900">↓</button>
       <button onClick={() => removeRow(rowId)} className="ml-auto text-red-400 hover:text-red-300">✕</button>
     </div>
   );

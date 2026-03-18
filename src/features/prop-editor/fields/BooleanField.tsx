@@ -11,7 +11,7 @@ export function BooleanField({ definition, value, onChange }: Props) {
     <div className="mb-3 flex items-center gap-2">
       <input
         type="checkbox"
-        className="rounded border-gray-700"
+        className="rounded border-gray-200"
         checked={Boolean(value)}
         onChange={(e) => onChange(e.target.checked)}
       />

@@ -20,8 +20,8 @@ export function ColumnSlot({ column }: Props) {
         onClick={() => selectTargetColumn(isTarget ? null : column.id)}
         className={`flex min-h-[80px] w-full items-center justify-center border border-dashed text-sm transition-colors ${
           isTarget
-            ? 'border-blue-500 bg-blue-950/20 text-blue-400'
-            : 'border-gray-700 text-gray-500 hover:border-blue-500 hover:text-blue-400'
+            ? 'border-blue-500 bg-blue-50 text-blue-600'
+            : 'border-gray-200 text-gray-500 hover:border-blue-500 hover:text-blue-600'
         }`}
       >
         {isTarget ? '← 왼쪽 목록에서 선택' : '+ 컴포넌트 추가'}
@@ -42,7 +42,7 @@ export function ColumnSlot({ column }: Props) {
     >
       <button
         onClick={(e) => { e.stopPropagation(); clearBlock(column.id); }}
-        className="absolute right-1 top-1 z-10 rounded bg-gray-800 px-1.5 py-0.5 text-xs text-red-400 hover:text-red-300"
+        className="absolute right-1 top-1 z-10 rounded bg-gray-100 px-1.5 py-0.5 text-xs text-red-400 hover:text-red-300"
       >
         ✕
       </button>

@@ -6,7 +6,7 @@ interface HeroBannerProps {
 }
 
 export function HeroBanner({ title = '강의 제목', subtitle = '', ctaText = '수강 신청', bgStyle = 'gradient' }: HeroBannerProps) {
-  const bgClass = bgStyle === 'gradient' ? 'bg-gradient-to-r from-indigo-900 to-purple-900' : bgStyle === 'solid' ? 'bg-indigo-900' : 'bg-gray-800';
+  const bgClass = bgStyle === 'gradient' ? 'bg-gradient-to-r from-indigo-900 to-purple-900' : bgStyle === 'solid' ? 'bg-indigo-900' : 'bg-gray-100';
   return (
     <div className={`${bgClass} rounded-xl px-8 py-16 text-center`}>
       <h1 className="text-3xl font-bold text-white">{title}</h1>

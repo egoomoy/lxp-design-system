@@ -15,7 +15,7 @@ export function ArrayField({ definition, value, onChange }: Props) {
         {definition.label} ({items.length}개)
       </label>
       <textarea
-        className="w-full rounded border border-gray-700 bg-gray-900 px-3 py-1.5 text-xs text-white font-mono"
+        className="w-full rounded border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs text-gray-900 font-mono"
         rows={4}
         value={JSON.stringify(items, null, 2)}
         onChange={(e) => {

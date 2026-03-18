@@ -27,10 +27,10 @@ export function CombinatorPage() {
     <div className="flex" style={{ height: 'calc(100vh - 49px - 57px)' }}>
       <BlockPalette />
       <Canvas />
-      <div className="w-72 shrink-0 overflow-y-auto border-l border-gray-800 bg-gray-950 p-3">
+      <div className="w-72 shrink-0 overflow-y-auto border-l border-gray-200 bg-white p-3">
         {selectedMeta && selectedBlock ? (
           <>
-            <h2 className="mb-1 text-sm font-bold text-white">{selectedMeta.name}</h2>
+            <h2 className="mb-1 text-sm font-bold text-gray-900">{selectedMeta.name}</h2>
             <p className="mb-3 text-xs text-gray-500">{selectedMeta.description}</p>
             <PropEditor
               definitions={selectedMeta.props}
@@ -41,7 +41,7 @@ export function CombinatorPage() {
         ) : (
           <p className="text-sm text-gray-500">블록을 선택하면 속성을 편집할 수 있습니다</p>
         )}
-        <div className="mt-4 border-t border-gray-700 pt-4">
+        <div className="mt-4 border-t border-gray-200 pt-4">
           <CodeViewer code={code} />
         </div>
       </div>
