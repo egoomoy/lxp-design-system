@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 export interface Row {
   id: string;
@@ -49,7 +50,9 @@ function mapColumns(rows: Row[], colId: string, fn: (col: Column) => Column): Ro
   }));
 }
 
-export const useCombinatorStore = create<CombinatorState>((set) => ({
+export const useCombinatorStore = create<CombinatorState>()(
+  persist(
+    (set) => ({
   rows: [],
   selectedBlockId: null,
   targetColumnId: null,
@@ -182,4 +185,10 @@ export const useCombinatorStore = create<CombinatorState>((set) => ({
 
   selectBlock: (blockId) => set({ selectedBlockId: blockId }),
   selectTargetColumn: (colId) => set({ targetColumnId: colId }),
-}));
+}),
+    {
+      name: 'combinator-store',
+      partialize: (state) => ({ rows: state.rows }),
+    },
+  ),
+);
