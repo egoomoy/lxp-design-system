@@ -14,3 +14,4 @@ import './lxp-package-section';
 import './lxp-toast-popup';
 import './lxp-gnb';
 import './lxp-footer';
+import './lxp-course-ai-summary';
