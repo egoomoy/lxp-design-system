@@ -37,7 +37,7 @@ export function LxpCourseHeader({
   thumbnail = '',
 }: LxpCourseHeaderProps) {
   return (
-    <div className="bg-[#F5F5F5] py-10">
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen bg-[#F5F5F5] py-10">
       <div className="mx-auto flex max-w-[1320px] items-center gap-10 px-4">
         {/* heading */}
         <div className="flex flex-1 flex-col justify-center gap-8">
