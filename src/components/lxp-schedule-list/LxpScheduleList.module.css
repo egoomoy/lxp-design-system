@@ -1,0 +1,184 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  gap: 16px;
+  width: 100%;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #EBEBEB;
+  border-radius: 10px;
+}
+
+/* 헤더 영역 (기간+차수 / 과정명+버튼) */
+.heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 22px 0;
+  gap: 12px;
+  width: 100%;
+  border-bottom: 1px solid #EBEBEB;
+}
+
+.headingInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  flex: 1;
+}
+
+.dateRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.dateText {
+  font-size: 14px;
+  line-height: 22px;
+  color: #545454;
+}
+
+.separator {
+  width: 1px;
+  height: 10px;
+  background: #D1D1D1;
+}
+
+.roundText {
+  font-size: 14px;
+  line-height: 22px;
+  color: #545454;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  color: #111111;
+}
+
+.applyButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 0 8px;
+  gap: 2px;
+  min-width: 48px;
+  height: 28px;
+  background: #111111;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.applyButton span {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+/* 상세 정보 영역 */
+.details {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  gap: 12px;
+  width: 100%;
+}
+
+.detailRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.detailIcon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detailIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.detailLabel {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #111111;
+  min-width: 70px;
+}
+
+.detailDivider {
+  width: 1px;
+  height: 12px;
+  background: #D1D1D1;
+}
+
+.detailValue {
+  font-size: 15px;
+  line-height: 22px;
+  color: #545454;
+}
+
+.detailValueLink {
+  font-size: 15px;
+  line-height: 22px;
+  color: #545454;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 하단 펼치기/접기 버튼 */
+.toggleArea {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  width: 100%;
+  border-top: 1px solid #EBEBEB;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 22px;
+  color: #545454;
+}
+
+.toggleButton svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.toggleButton[data-open="true"] svg {
+  transform: rotate(180deg);
+}
