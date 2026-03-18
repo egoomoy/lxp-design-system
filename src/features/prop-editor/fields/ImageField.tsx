@@ -20,9 +20,9 @@ export function ImageField({ definition, value, onChange }: Props) {
         value={String(value ?? '')}
         onChange={(e) => onChange(e.target.value)}
       />
-      {value && (
+      {typeof value === 'string' && value && (
         <img
-          src={String(value)}
+          src={value}
           alt="preview"
           className="mt-2 h-20 w-full rounded border border-gray-700 object-cover"
         />
