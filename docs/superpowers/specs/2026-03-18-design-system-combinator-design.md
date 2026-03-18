@@ -64,18 +64,27 @@ interface ComponentMeta {
   category: ComponentCategory;   // 'hero' | 'navigation' | 'content' | 'media' | 'feedback' | 'general'
   description: string;
   thumbnail: string;
+  importPath: string;            // '@/components/course-card'
+  exportName: string;            // 'CourseCard'
   props: PropDefinition[];
-  defaultProps: Record<string, unknown>;
   component: React.ComponentType;
 }
+
+// defaultProps는 별도로 두지 않는다. props[].defaultValue가 유일한 기본값 소스.
+// 블록 추가 시 props[].defaultValue로 초기 props를 생성한다.
+// 코드 생성 시 defaultValue와 동일한 값은 생략하여 깔끔한 출력을 만든다.
+
+type PropType = 'text' | 'number' | 'select' | 'boolean' | 'image' | 'richtext' | 'array' | 'object';
 
 interface PropDefinition {
   name: string;
   label: string;
-  type: 'text' | 'number' | 'select' | 'boolean' | 'image' | 'richtext';
+  type: PropType;
   required: boolean;
   defaultValue: unknown;
-  options?: { label: string; value: string }[];
+  options?: { label: string; value: string }[];  // select일 때
+  itemSchema?: PropDefinition[];                 // array일 때 — 아이템 내부 필드 정의
+  fields?: PropDefinition[];                     // object일 때 — 하위 필드 정의
 }
 ```
 
@@ -100,7 +109,8 @@ registry.register({
     { name: 'price', label: '가격', type: 'number', required: false, defaultValue: 0 },
     { name: 'thumbnail', label: '썸네일', type: 'image', required: false, defaultValue: '/placeholder.png' },
   ],
-  defaultProps: { title: '강의 제목', instructor: '강사', price: 33000, thumbnail: '/placeholder.png' },
+  importPath: '@/components/course-card',
+  exportName: 'CourseCard',
   component: CourseCard,
 });
 ```
@@ -128,6 +138,7 @@ interface Row {
   id: string;
   columns: Column[];
   columnRatios: number[];  // [1] | [1,1,1] | [2,1]
+  // 불변식: columnRatios.length === columns.length (항상 동기화)
 }
 
 interface Column {
@@ -155,6 +166,8 @@ interface CombinatorState {
   updateProps: (blockId: string, props: Record<string, unknown>) => void;
   moveRow: (rowId: string, direction: 'up' | 'down') => void;
   setColumnRatios: (rowId: string, ratios: number[]) => void;
+  removeRow: (rowId: string) => void;
+  clearBlock: (colId: string) => void;
 }
 ```
 
@@ -213,6 +226,17 @@ export default function Page() {
 ```
 
 ## 컴포넌트 카탈로그
+
+카탈로그는 조합기와 동일한 앱 내 `/catalog` 라우트로 제공된다.
+RFC의 "프로젝트와 별개로 사용" 요구사항은 카탈로그 페이지가 조합기 상태에 의존하지 않고
+독립적으로 동작하는 것으로 충족한다. 카탈로그 URL을 직접 접근해도 완전히 동작한다.
+
+### Code 탭 출력 형식
+
+카탈로그의 Code 탭은 단일 컴포넌트 사용 예시를 보여준다:
+- import 문 + JSX 스니펫 (현재 props 값 반영)
+- defaultValue와 동일한 props는 생략
+- 코드 생성기의 per-component 로직을 재사용
 
 ### 레이아웃
 
@@ -277,3 +301,10 @@ export default function Page() {
 - 순수 프론트엔드, 더미 데이터로 동작
 - 백엔드 연동 없음 (저장/인증 없음)
 - 코드 출력은 복사 가능한 코드 뷰어
+
+## v1 범위 외 (향후 고려)
+
+- 드래그앤드롭 (v1은 클릭 기반 — 블록 클릭으로 새 Row 추가, 빈 Column 클릭으로 블록 배치)
+- Undo/Redo (Zustand temporal middleware로 추후 추가 가능)
+- 반응형 코드 생성 (v1은 데스크톱 고정 레이아웃, 추후 breakpoint 전략 추가)
+- 별도 배포 가능한 카탈로그 패키지 추출
