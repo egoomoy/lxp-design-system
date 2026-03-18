@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { GNB } from '@/widgets/gnb/GNB';
 import { Footer } from '@/widgets/footer/Footer';
 import { CatalogPage } from '@/pages/catalog/CatalogPage';
+import { CombinatorPage } from '@/pages/combinator/CombinatorPage';
 
 export default function App() {
   return (
@@ -11,7 +12,7 @@ export default function App() {
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<Navigate to="/combinator" replace />} />
-            <Route path="/combinator" element={<div className="p-6">Combinator</div>} />
+            <Route path="/combinator" element={<CombinatorPage />} />
             <Route path="/catalog" element={<CatalogPage />} />
           </Routes>
         </main>
